@@ -1,0 +1,10 @@
+^D:\项目\新飞机大战\BUILD\CMAKEFILES\8AEADF05789BFB4767A80CAAED337EE4\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/项目/新飞机大战 -BD:/项目/新飞机大战/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/项目/新飞机大战/build/PlaneWar.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

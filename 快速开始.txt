@@ -1,0 +1,59 @@
+飞机大战游戏 - 快速开始指南
+============================
+
+前提条件
+--------
+- Windows 10/11 64位
+- Visual Studio 2019+（包含C++编译器）
+- 网络连接
+
+快速安装（5分钟）
+================
+
+1. 安装CMake
+   ----------
+   打开PowerShell（管理员），运行：
+   ```
+   winget install Kitware.CMake
+   ```
+
+2. 安装vcpkg
+   ----------
+   ```
+   cd C:\
+   git clone https://github.com/Microsoft/vcpkg.git
+   cd vcpkg
+   .\bootstrap-vcpkg.bat
+   ```
+
+3. 添加vcpkg到PATH
+   ---------------
+   - 系统属性 -> 高级 -> 环境变量
+   - 系统变量Path中添加：C:\vcpkg
+   - 重启PowerShell
+
+4. 安装依赖库
+   ----------
+   ```
+   vcpkg install sdl2 sdl2-image sdl2-ttf --triplet x64-windows
+   ```
+
+5. 编译运行
+   ---------
+   在项目目录打开PowerShell：
+   ```
+   mkdir build
+   cd build
+   cmake .. -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake -DCMAKE_BUILD_TYPE=Release
+   cmake --build . --config Release
+   .\Release\PlaneWar.exe
+   ```
+
+游戏控制
+========
+- WASD/方向键：移动
+- 空格：射击
+- 回车：开始
+- ESC：退出
+
+如果遇到问题，请查看"详细安装运行指南.txt"

@@ -1,0 +1,72 @@
+# 简化版CMakeLists.txt - 适用于手动安装SDL2的情况
+cmake_minimum_required(VERSION 3.16)
+project(PlaneWar)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# 手动设置SDL2路径（请根据实际安装路径修改）
+set(SDL2_DIR "C:/SDL2-2.28.5")
+set(SDL2_IMAGE_DIR "C:/SDL2_image-2.6.3")
+set(SDL2_TTF_DIR "C:/SDL2_ttf-2.22.0")
+
+# 包含目录
+include_directories(${SDL2_DIR}/include)
+include_directories(${SDL2_IMAGE_DIR}/include)
+include_directories(${SDL2_TTF_DIR}/include)
+
+# 库目录
+link_directories(${SDL2_DIR}/lib/x64)
+link_directories(${SDL2_IMAGE_DIR}/lib/x64)
+link_directories(${SDL2_TTF_DIR}/lib/x64)
+
+# 添加可执行文件
+add_executable(PlaneWar
+    src/main.cpp
+    src/Game.cpp
+    src/Game.h
+    src/Player.cpp
+    src/Player.h
+    src/Enemy.cpp
+    src/Enemy.h
+    src/Bullet.cpp
+    src/Bullet.h
+    src/Background.cpp
+    src/Background.h
+    src/GameObject.cpp
+    src/GameObject.h
+    src/Utils.cpp
+    src/Utils.h
+)
+
+# 链接库
+target_link_libraries(PlaneWar 
+    SDL2main
+    SDL2
+    SDL2_image
+    SDL2_ttf
+)
+
+# Windows特定设置
+if(WIN32)
+    target_link_libraries(PlaneWar gdi32 user32)
+endif()
+
+# 复制DLL文件到输出目录
+if(WIN32)
+    add_custom_command(TARGET PlaneWar POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${SDL2_DIR}/lib/x64/SDL2.dll"
+        $<TARGET_FILE_DIR:PlaneWar>)
+    
+    add_custom_command(TARGET PlaneWar POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${SDL2_IMAGE_DIR}/lib/x64/SDL2_image.dll"
+        $<TARGET_FILE_DIR:PlaneWar>)
+    
+    add_custom_command(TARGET PlaneWar POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${SDL2_TTF_DIR}/lib/x64/SDL2_ttf.dll"
+        $<TARGET_FILE_DIR:PlaneWar>)
+endif()
+

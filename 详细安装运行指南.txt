@@ -1,0 +1,251 @@
+飞机大战游戏 - 详细安装运行指南
+===============================================
+
+项目简介
+--------
+这是一个使用C++和SDL2开发的经典垂直滚动射击游戏，包含完整的源代码和构建系统。
+游戏特性：玩家飞机控制、多种敌机、子弹系统、碰撞检测、得分系统、中文界面等。
+
+系统要求
+--------
+- 操作系统：Windows 10/11 (64位)
+- 编译器：Visual Studio 2019或更高版本（包含C++编译器）
+- 构建工具：CMake 3.16或更高版本
+- 包管理器：vcpkg（用于管理依赖库）
+
+第一步：安装必要工具
+==================
+
+1. 安装Visual Studio
+   -----------------
+   - 下载地址：https://visualstudio.microsoft.com/zh-hans/downloads/
+   - 安装时务必勾选"使用C++的桌面开发"工作负载
+   - 确保包含MSVC编译器和Windows SDK
+
+2. 安装CMake
+   ----------
+   方法一（推荐）：使用winget
+   - 打开PowerShell（管理员权限）
+   - 运行：winget install Kitware.CMake
+   
+   方法二：手动安装
+   - 下载地址：https://cmake.org/download/
+   - 选择Windows x64 Installer
+   - 安装时勾选"Add CMake to the system PATH"
+
+3. 安装Git（如果还没有）
+   ---------------------
+   - 下载地址：https://git-scm.com/download/win
+   - 安装时选择默认选项即可
+
+第二步：安装vcpkg包管理器
+======================
+
+1. 下载vcpkg
+   ----------
+   打开PowerShell，运行以下命令：
+   ```
+   cd C:\
+   git clone https://github.com/Microsoft/vcpkg.git
+   cd vcpkg
+   .\bootstrap-vcpkg.bat
+   ```
+
+2. 将vcpkg添加到系统PATH
+   ---------------------
+   - 打开"系统属性" -> "高级" -> "环境变量"
+   - 在"系统变量"中找到"Path"，点击"编辑"
+   - 添加新条目：C:\vcpkg
+   - 点击"确定"保存
+
+3. 验证安装
+   ---------
+   重新打开PowerShell，运行：
+   ```
+   vcpkg version
+   ```
+   如果显示版本信息，说明安装成功。
+
+第三步：安装游戏依赖库
+====================
+
+在PowerShell中运行以下命令安装SDL2相关库：
+```
+vcpkg install sdl2:x64-windows
+vcpkg install sdl2-image:x64-windows
+vcpkg install sdl2-ttf:x64-windows
+```
+
+安装过程可能需要几分钟，请耐心等待。
+
+第四步：获取游戏源代码
+====================
+
+1. 下载项目
+   ---------
+   将整个项目文件夹下载到本地，确保路径中没有中文字符（推荐放在D盘根目录）
+
+2. 项目结构
+   ---------
+   项目应包含以下文件：
+   ```
+   新飞机大战/
+   ├── src/                    # 源代码目录
+   │   ├── main.cpp           # 主程序入口
+   │   ├── Game.h/cpp         # 游戏主类
+   │   ├── Player.h/cpp       # 玩家飞机类
+   │   ├── Enemy.h/cpp        # 敌机类
+   │   ├── Bullet.h/cpp       # 子弹类
+   │   ├── Background.h/cpp   # 背景类
+   │   ├── GameObject.h/cpp   # 游戏对象基类
+   │   └── Utils.h/cpp        # 工具函数类
+   ├── CMakeLists.txt         # CMake构建文件
+   ├── build.bat             # 构建脚本
+   ├── run_game.bat          # 游戏运行脚本
+   └── 详细安装运行指南.txt   # 本文件
+   ```
+
+第五步：编译游戏
+===============
+
+1. 打开PowerShell
+   --------------
+   在项目根目录（包含CMakeLists.txt的目录）打开PowerShell
+
+2. 创建构建目录
+   ------------
+   ```
+   mkdir build
+   cd build
+   ```
+
+3. 配置项目
+   ---------
+   ```
+   cmake .. -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake -DCMAKE_BUILD_TYPE=Release
+   ```
+
+4. 编译项目
+   ---------
+   ```
+   cmake --build . --config Release
+   ```
+
+5. 运行游戏
+   ---------
+   ```
+   .\Release\PlaneWar.exe
+   ```
+
+或者直接使用提供的批处理文件：
+```
+build.bat    # 编译游戏
+run_game.bat # 运行游戏
+```
+
+第六步：游戏控制说明
+==================
+
+- WASD 或 方向键：移动飞机
+- 空格键：射击
+- 回车键：开始游戏/重新开始
+- ESC：退出游戏/返回菜单
+
+游戏特性：
+- 玩家有3条生命
+- 击毁敌机获得分数
+- 玩家子弹与敌机子弹相撞会同时消失
+- 背景有滚动的小行星效果
+
+第七步：修改和重新编译
+====================
+
+1. 修改源代码
+   ----------
+   - 使用任何文本编辑器或IDE（如Visual Studio Code、Visual Studio等）
+   - 修改src/目录下的.cpp和.h文件
+   - 主要文件说明：
+     * main.cpp：程序入口
+     * Game.cpp：游戏主逻辑
+     * Player.cpp：玩家飞机逻辑
+     * Enemy.cpp：敌机逻辑
+     * Bullet.cpp：子弹逻辑
+
+2. 重新编译
+   ---------
+   修改代码后，在build目录下运行：
+   ```
+   cmake --build . --config Release
+   ```
+
+3. 运行修改后的游戏
+   ----------------
+   ```
+   .\Release\PlaneWar.exe
+   ```
+
+常见问题解决
+============
+
+1. 编译错误："找不到SDL2"
+   ---------------------
+   解决：确保vcpkg正确安装并配置了工具链文件路径
+
+2. 运行时错误："找不到DLL"
+   ---------------------
+   解决：将SDL2的DLL文件复制到可执行文件目录，或使用vcpkg的集成安装
+
+3. 中文显示异常
+   -------------
+   解决：确保系统安装了中文字体，或修改Utils.cpp中的字体路径
+
+4. 游戏窗口不显示
+   --------------
+   解决：检查是否有杀毒软件阻止，或尝试以管理员身份运行
+
+5. 编译时出现"未定义类型"错误
+   -------------------------
+   解决：检查头文件包含是否正确，确保所有必要的头文件都被包含
+
+高级配置
+========
+
+1. 修改游戏参数
+   ------------
+   可以在各个类的头文件中修改游戏参数：
+   - 飞机移动速度：Player.cpp中的SPEED常量
+   - 子弹速度：Bullet.h中的BULLET_SPEED常量
+   - 敌机生成频率：Game.cpp中的ENEMY_SPAWN_INTERVAL常量
+
+2. 添加新功能
+   ----------
+   - 新敌机类型：在Enemy.h中添加新的EnemyType枚举
+   - 新武器类型：创建新的Bullet子类
+   - 新游戏模式：在Game.h中添加新的GameState
+
+3. 调试模式
+   ---------
+   编译调试版本：
+   ```
+   cmake --build . --config Debug
+   ```
+
+技术支持
+========
+
+如果遇到问题，请检查：
+1. 所有依赖库是否正确安装
+2. CMake和vcpkg版本是否兼容
+3. 项目路径是否包含中文字符
+4. 系统环境变量是否正确配置
+
+项目特点
+========
+- 使用现代C++17标准
+- 面向对象设计，代码结构清晰
+- 使用SDL2进行跨平台图形渲染
+- 支持中文界面
+- 完整的碰撞检测系统
+- 可扩展的游戏架构
+
+祝您游戏愉快！如有问题，请参考本指南或检查控制台错误信息。
